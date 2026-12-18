@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Sample project builds and its tests pass
+        run: mvn -B -q -f samples/legacy-inventory/pom.xml test
+      - name: Unit and integration tests
+        run: pytest -v
+      - name: Rule-based baseline run on the sample
+        run: python -m modernizer run samples/legacy-inventory --strategy rules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-report
+          path: runs/

@@ -1,0 +1,49 @@
+```java
+package com.example.inventory;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class PriceCalculatorGeneratedTest {
+
+    private final PriceCalculator calc = new PriceCalculator();
+    private final Product tenEuro = new Product("P-1", "Item", "tools", 10.0, 0);
+
+    @Test
+    void retailSmallOrderHasNoDiscount() {
+        assertEquals(11.9, calc.linePrice(tenEuro, 1, "RETAIL", false), 1e-9);
+    }
+
+    @Test
+    void retailTenOrMoreGetsTwoPercent() {
+        assertEquals(116.62, calc.linePrice(tenEuro, 10, "RETAIL", false), 1e-9);
+    }
+
+    @Test
+    void unknownAndNullCustomerAreRetail() {
+        assertEquals(11.9, calc.linePrice(tenEuro, 1, null, false), 1e-9);
+        assertEquals(116.62, calc.linePrice(tenEuro, 10, "VIP", false), 1e-9);
+    }
+
+    @Test
+    void wholesaleTiers() {
+        assertEquals(107.1, calc.linePrice(tenEuro, 9, "WHOLESALE", false), 1e-9);
+        assertEquals(113.05, calc.linePrice(tenEuro, 10, "WHOLESALE", false), 1e-9);
+        assertEquals(535.5, calc.linePrice(tenEuro, 50, "WHOLESALE", false), 1e-9);
+        assertEquals(1011.5, calc.linePrice(tenEuro, 100, "WHOLESALE", false), 1e-9);
+    }
+
+    @Test
+    void employeeDiscountIsCappedAt200() {
+        assertEquals(47.6, calc.linePrice(tenEuro, 5, "EMPLOYEE", false), 1e-9);
+        Product expensive = new Product("P-2", "Big", "tools", 2000.0, 0);
+        assertEquals(2142.0, calc.linePrice(expensive, 1, "EMPLOYEE", false), 1e-9);
+    }
+
+    @Test
+    void reducedVat() {
+        assertEquals(10.7, calc.linePrice(tenEuro, 1, "RETAIL", true), 1e-9);
+    }
+}
+```

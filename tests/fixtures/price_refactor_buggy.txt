@@ -1,0 +1,15 @@
+```java
+public double linePrice(Product p, int qty, String customerType, boolean reducedVat) {
+    double base = p.getPrice() * qty;
+    double net = base - discount(base, qty, customerType);
+    return Math.round(net * (reducedVat ? 1.07 : 1.19) * 100) / 100.0;
+}
+
+private static double discount(double base, int qty, String customerType) {
+    return switch (customerType == null ? "RETAIL" : customerType) {
+        case "WHOLESALE" -> base * (qty >= 100 ? 0.15 : qty >= 50 ? 0.10 : qty >= 10 ? 0.05 : 0);
+        case "EMPLOYEE" -> Math.min(base * 0.20, 200);
+        default -> qty > 10 ? base * 0.02 : 0;
+    };
+}
+```

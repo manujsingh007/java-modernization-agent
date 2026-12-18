@@ -1,0 +1,15 @@
+# Settings the modernization agent reads for this project.
+[project]
+source_root = "src/main/java"
+test_root = "src/test/java"
+exclude = ["Benchmark.java"]
+
+[agent]
+max_targets = 8
+max_attempts = 3
+min_coverage = 0.6       # below this, write characterization tests before refactoring
+generate_tests = true
+
+[benchmark]
+main_class = "com.example.inventory.Benchmark"
+args = [7]
